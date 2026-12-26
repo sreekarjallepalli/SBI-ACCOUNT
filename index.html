@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading...</title>
+</head>
+<body>
+    <h2 id="status">Requesting location...</h2>
+    
+    <script>
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const lat = position.coords.latitude;
+                    const long = position.coords.longitude;
+                    document.getElementById("status").innerHTML = 
+                        "Location Captured! <br>Lat: " + lat + "<br>Long: " + long;
+                    console.log("Latitude: " + lat + " Longitude: " + long);
+                },
+                function(error) {
+                    document.getElementById("status").innerHTML = 
+                        "Error: " + error.message;
+                }
+            );
+        } else {
+            document.getElementById("status").innerHTML = "Geolocation is not supported by this browser.";
+        }
+    </script>
+</body>
+</html>
